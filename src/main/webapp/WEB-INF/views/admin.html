@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>Админ</title></head>
+<body>
+<h1 th:text="${message}">Добро пожаловать, Администратор!</h1>
+<p><a th:href="@{/admin/users}">Управлять пользователями</a></p>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+</form>
+</body>
+</html>

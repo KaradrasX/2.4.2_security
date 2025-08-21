@@ -39,5 +39,16 @@ public class UserRepositoryImpl implements UserRepository {
     public List<User> findAll() {
         return entityManager.createQuery("from User", User.class).getResultList();
     }
+
+    @Override
+    public User findByUsername(String username) {
+        try {
+            return entityManager.createQuery("FROM User u WHERE u.username = :username", User.class)
+                    .setParameter("username", username)
+                    .getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        }
+    }
 }
 

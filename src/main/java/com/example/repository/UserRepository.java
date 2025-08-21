@@ -9,5 +9,6 @@ public interface UserRepository {
     void delete(Long id);
     User findById(Long id);
     List<User> findAll();
+    User findByUsername(String username);
 }
 

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>Страница пользователя</title></head>
+<body>
+<h1>Добро пожаловать, <span th:text="${user.name}">User</span>!</h1>
+<p>Имя пользователя: <span th:text="${user.username}">username</span></p>
+<p>Email: <span th:text="${user.email}">email</span></p>
+<p>Роли:</p>
+<ul>
+    <li th:each="r: ${user.roles}" th:text="${r.authority}">ROLE_USER</li>
+</ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+</form>
+</body>
+</html>
